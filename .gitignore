@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+sample-data/*
+!sample-data/README.md
+!sample-data/*.sectors.json
+models/

@@ -1,0 +1,16 @@
+[project]
+name = "wectraffic"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python"]
+
+[project.optional-dependencies]
+cv = ["torch", "ultralytics"]   # Phase 2 (detector, MPS)
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
