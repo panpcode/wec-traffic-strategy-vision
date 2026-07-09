@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wec.strategy.advisories v1",
+  "description": "Topic wec.strategy.advisories. Emitted in Phase 2; schema fixed now so ClickHouse DDL is stable.",
+  "type": "object",
+  "required": ["schema_version","source_id","run_id","media_t_s","kind","track_id","confidence","rationale"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_id": {"type": "string"}, "run_id": {"type": "string"},
+    "media_t_s": {"type": "number"},
+    "kind": {"enum": ["time_loss", "undercut_window", "traffic_clear"]},
+    "track_id": {"type": "integer"},
+    "target_class": {"enum": ["hypercar", "lmgt3", "unknown"]},
+    "lap": {"type": ["integer", "null"]}, "sector": {"type": ["integer", "null"]},
+    "est_loss_s": {"type": ["number", "null"]},
+    "est_loss_lo_s": {"type": ["number", "null"]}, "est_loss_hi_s": {"type": ["number", "null"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "rationale": {"type": "string"}
+  }
+}

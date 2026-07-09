@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wec.traffic.observations v1",
+  "description": "Topic wec.traffic.observations, key = source_id|track_id. One event per unique frame per track.",
+  "type": "object",
+  "required": ["schema_version","source_id","run_id","frame_idx","media_t_s","delta_t_s","skipped_dupes",
+               "track_id","bbox","det_conf","class_label","class_cue_src","cue_saturated",
+               "width_px","dist_m","dist_sigma_m","closing_mps","closing_sigma_mps"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_id": {"type": "string"}, "run_id": {"type": "string"},
+    "frame_idx": {"type": "integer", "minimum": 0},
+    "media_t_s": {"type": "number"},
+    "delta_t_s": {"type": "number", "exclusiveMinimum": 0},
+    "skipped_dupes": {"type": "integer", "minimum": 0},
+    "track_id": {"type": "integer"},
+    "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+    "det_conf": {"type": "number", "minimum": 0, "maximum": 1},
+    "class_label": {"enum": ["hypercar", "lmgt3", "unknown"]},
+    "class_cue_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "class_cue_src": {"enum": ["headlight", "number_panel", "shape", "none"]},
+    "cue_saturated": {"type": "integer", "enum": [0, 1]},
+    "width_px": {"type": "number"},
+    "dist_m": {"type": "number"}, "dist_sigma_m": {"type": "number", "minimum": 0},
+    "closing_mps": {"type": "number"}, "closing_sigma_mps": {"type": "number", "minimum": 0},
+    "lap": {"type": ["integer", "null"]}, "sector": {"type": ["integer", "null"]},
+    "sector_progress": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+  }
+}
