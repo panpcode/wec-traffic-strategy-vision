@@ -1,0 +1,19 @@
+# Infra only. CV inference runs natively on the host (MPS) and talks to Redpanda on localhost:19092.
+# Grafana intentionally omitted until Phase 3. NOT yet verified by `docker compose up` in this repo.
+services:
+  redpanda:
+    image: redpandadata/redpanda:latest
+    command:
+      - redpanda start --mode dev-container --smp 1 --memory 1G
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092"]
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    ports: ["8123:8123", "9000:9000"]
+    volumes:
+      - ../schemas/clickhouse:/docker-entrypoint-initdb.d:ro
+      - chdata:/var/lib/clickhouse
+    depends_on: [redpanda]
+volumes:
+  chdata:
