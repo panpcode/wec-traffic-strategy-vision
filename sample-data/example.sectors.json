@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source_id": "example_lemans_onboard",
+  "circuit": "Le Mans",
+  "sector_names": ["S1", "S2", "S3"],
+  "end_s": 400.0,
+  "laps": [
+    {"lap": 1, "start_s": 10.0,  "sector_starts_s": [10.0, 72.5, 140.0]},
+    {"lap": 2, "start_s": 205.0, "sector_starts_s": [205.0, 267.2, 334.8]}
+  ]
+}
